@@ -1,20 +1,31 @@
 имя: Сборка ProtoFukr Windows VST3 
 
 на: 
-workflow_dispatch: 
-push: 
-branches: [ main ] 
+  workflow_dispatch: 
+  push: 
+    branches: [ main ] 
 
 jobs: 
-build: 
-runs-on: windows-latest 
+  build: 
+    runs-on: windows-latest 
 
-steps: 
-  - имя: Извлечение репозитория 
-    uses: actions/checkout@v4 
+    steps: 
+      - имя: Извлечение репозитория 
+        uses: actions/checkout@v4 
 
-  - имя: Настройка CMake 
-    run: cmake -S protofukr-main -B build -DCMAKE_BUILD_TYPE=Release 
+      - имя: Настройка CMake 
+        run: cmake -S protofukr-main -B build -DCMAKE_BUILD_TYPE=Release 
 
-  - имя: Сборка 
-    run: cmake --build build --config Release
+      - имя: Сборка 
+        run: cmake --build build --config Release 
+
+      - имя: Загрузка VST3 
+        uses: actions/upload-artifact@v4 
+        with: 
+          имя: ProtoFukr-Windows-VST3 
+          path: build/**/*.vst3
+
+
+
+
+
